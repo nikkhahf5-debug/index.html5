@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aves Tropican | Premium Bird Nutrition</title>
+  <meta name="description" content="Premium nutrition, treats, and supplements for parrots and ornamental birds. Carefully formulated for health, vitality, and enrichment." />
+  <style>
+    :root{
+      --bg:#f7faf7;
+      --surface:#ffffff;
+      --surface-2:#f0f7f1;
+      --text:#183024;
+      --muted:#5f7468;
+      --brand:#2e7d32;
+      --brand-dark:#1f5a23;
+      --accent:#dff3d8;
+      --line:#dbe7dc;
+      --shadow:0 10px 30px rgba(20,50,30,.08);
+      --radius:22px;
+      --max:1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f7faf7 0%, #eef6ef 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, .82);
+      border-bottom: 1px solid rgba(219, 231, 220, .9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), #66bb6a);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--brand); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(46, 125, 50, .25);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--brand-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.06;
+      margin: 0 0 18px;
+      letter-spacing: -1.6px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbf4 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #bce7be 0%, rgba(188, 231, 190, 0) 70%);
+      border-radius: 50%;
+    }
+
+    .bird-visual {
+      height: 250px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .25) 35%, transparent 36%),
+        linear-gradient(135deg, #5fbf67, #2e7d32);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 82px;
+      margin-bottom: 18px;
+    }
+
+    .card-mini {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      letter-spacing: -.8px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--brand-dark);
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .product-top {
+      height: 170px;
+      background: linear-gradient(135deg, #dff3d8, #f5fff2);
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+    }
+
+    .product-body {
+      padding: 22px;
+    }
+
+    .product h3 {
+      margin: 0 0 8px;
+    }
+
+    .product p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .product ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    .product li {
+      margin: 6px 0;
+    }
+
+    .trust {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .trust-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 600;
+      color: #294536;
+    }
+
+    .cta {
+      padding: 44px 0 80px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      border-radius: 30px;
+      padding: 38px;
+      box-shadow: 0 16px 40px rgba(31, 90, 35, .25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+    }
+
+    .cta-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, .88);
+      max-width: 58ch;
+    }
+
+    footer {
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .features,
+      .products,
+      .trust {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">🦜</div>
+        <div>Aves Tropican</div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#quality">Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Premium Bird Nutrition • Trusted Quality</div>
+          <h1>Nutrition Designed for Healthier, Happier Birds</h1>
+          <p>
+            Aves Tropican develops premium foods, treats, and nutritional support products for parrots and ornamental birds — carefully formulated to promote vitality, feather condition, digestion, immunity, and everyday well-being.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore Products</a>
+            <a class="btn btn-secondary" href="#about">Learn More</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Premium</strong>
+              <span>Carefully selected ingredients for companion birds</span>
+            </div>
+            <div class="stat">
+              <strong>Balanced</strong>
+              <span>Formulas designed for daily nutritional support</span>
+            </div>
+            <div class="stat">
+              <strong>Bird-Focused</strong>
+              <span>Nutrition that supports enrichment and vitality</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="bird-visual">🌿🦜</div>
+          <div class="card-mini">
+            <div class="mini">
+              <strong>Complete Daily Nutrition</strong>
+              Formulated to help support feather quality, digestion, and long-term wellness.
+            </div>
+            <div class="mini">
+              <strong>Natural-Inspired Ingredients</strong>
+              Developed with grains, fruit extracts, honey, herbal elements, vitamins, and minerals.
+            </div>
+            <div class="mini">
+              <strong>Suitable for Various Bird Types</strong>
+              Including small, medium, and large parrots, ornamental birds, and softbills.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Welcome to Aves Tropican</h2>
+          </div>
+        </div>
+        <p style="max-width: 80ch; margin-bottom: 30px;">
+          At Aves Tropican, we believe every bird deserves a life filled with vitality, enrichment, and exceptional nutrition. Our mission is to provide high-quality, carefully formulated foods and supplements designed specifically for parrots and ornamental birds of all sizes. Combining premium ingredients with modern nutritional standards, we create products that support healthy plumage, strong immunity, optimal digestion, and long-term well-being.
+        </p>
+        <p style="max-width: 80ch; margin-bottom: 30px;">
+          From playful small parrots to intelligent medium and large psittacines, our formulas are crafted to meet the daily nutritional demands of companion birds while encouraging natural feeding behavior and active lifestyles.
+        </p>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Specialized Products for Companion Birds</h2>
+          </div>
+        </div>
+        <p style="max-width: 80ch; margin-bottom: 30px;">
+          At Aves Tropican, we develop a diverse range of products suitable for many bird species and nutritional needs.
+        </p>
+
+        <div class="products">
+          <article class="product">
+            <div class="product-top">Pellets</div>
+            <div class="product-body">
+              <h3>Complete Pelleted Diets</h3>
+              <p>
+                Our premium pellets are formulated to provide complete and balanced daily nutrition. Designed with attractive textures, shapes, and flavors, they help reduce selective feeding while ensuring birds receive essential nutrients in every bite.
+              </p>
+              <ul>
+                <li>Rich vitamin and mineral content</li>
+                <li>Support for feather health and vibrant coloration</li>
+                <li>Improved digestion and nutrient absorption</li>
+                <li>Consistent energy throughout the day</li>
+                <li>Reduced food waste and selective eating</li>
+                <li>Encouragement of natural chewing behavior</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-top">Treats</div>
+            <div class="product-body">
+              <h3>Nutritional Treats and Biscuits</h3>
+              <p>
+                Healthy treats can be both nutritious and enjoyable. Our specially crafted bird biscuits and enrichment snacks are designed with balanced ingredients and appealing textures to support mental stimulation and positive feeding experiences.
+              </p>
+              <ul>
+                <li>Made with carefully selected components such as:</li>
+                <li>Natural grains</li>
+                <li>Fruits</li>
+                <li>Honey</li>
+                <li>Herbal extracts</li>
+                <li>Functional supplements</li>
+              </ul>
+              <p>These products provide enrichment while complementing a healthy daily diet.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-top">Minerals</div>
+            <div class="product-body">
+              <h3>Calcium and Mineral Support</h3>
+              <p>
+                Strong bones, healthy beaks, and proper muscle function require reliable mineral intake. Our mineral and calcium products are designed to help support skeletal health while providing essential trace minerals important for active birds.
+              </p>
+              <ul>
+                <li>Ideal for:</li>
+                <li>Growing birds</li>
+                <li>Breeding pairs</li>
+                <li>Egg-laying females</li>
+                <li>Birds requiring additional mineral support</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quality">
+      <div class="container trust">
+        <div class="trust-box">
+          <h2>Quality You Can Trust</h2>
+          <p>
+            Every product developed by Aves Tropican reflects our commitment to quality, consistency, and bird welfare. We prioritize ingredient selection, production hygiene, and nutritional balance to ensure every batch meets high standards.
+          </p>
+
+          <div class="trust-list">
+            <div class="trust-item">Carefully sourced raw materials</div>
+            <div class="trust-item">Nutritionally balanced formulations</div>
+            <div class="trust-item">Controlled production processes</div>
+            <div class="trust-item">Freshness and product stability</div>
+            <div class="trust-item">Bird-safe ingredients</div>
+            <div class="trust-item">Continuous product development and innovation</div>
+          </div>
+          <p style="margin-top: 18px;">We are passionate about creating foods that bird owners can trust and birds genuinely enjoy.</p>
+        </div>
+
+        <div class="trust-box">
+          <h2>Supporting Health, Enrichment, and Happiness</h2>
+          <p>
+            Birds are intelligent, social, and highly active companions. Proper nutrition plays a major role not only in physical health but also in behavior, activity levels, feather condition, and emotional well-being.
+          </p>
+          <p>Our products are developed to help support:</p>
+          <div class="trust-list">
+            <div class="trust-item">Healthy immune function</div>
+            <div class="trust-item">Strong feathers and vibrant plumage</div>
+            <div class="trust-item">Daily energy and vitality</div>
+            <div class="trust-item">Digestive health</div>
+            <div class="trust-item">Mental engagement and enrichment</div>
+            <div class="trust-item">Long-term wellness and quality of life</div>
+          </div>
+          <p style="margin-top: 18px;">By combining nutrition with enrichment-focused product design, we help create healthier and happier lives for companion birds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Passion for Birds, Commitment to Excellence</h2>
+            <p>
+              At Aves Tropican, birds are at the heart of everything we do. We are dedicated to continuously improving our formulas and expanding our product range to meet the evolving needs of bird owners, breeders, and avian enthusiasts around the world.
+            </p>
+            <p>
+              Whether you are caring for a beloved companion parrot or managing a professional aviary, our goal is to provide reliable, premium nutrition that supports birds at every stage of life.
+            </p>
+            <p>
+              Discover a world of better nutrition, natural ingredients, and bird-focused innovation with Aves Tropican — where health, quality, and care come together for exceptional avian nutrition.
+            </p>
+          </div>
+
+          <a class="btn btn-secondary" href="mailto:info@avesbr.com" style="background:#fff;color:#1f5a23;border-color:#fff;">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Aves Tropican. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
